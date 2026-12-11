@@ -1,0 +1,331 @@
+:root {
+  --jade-black: #041c17;
+  --jade-dark: #082d24;
+  --jade-emerald: #0d493a;
+  --jade-green: #087f60;
+  --jade-light: #21d9a2;
+  --jade-gold: #c49a58;
+  --jade-gold-soft: #e6c793;
+  --jade-cream: #f2e5cf;
+  --jade-muted: #b3c7bd;
+  --jade-warning: #f1aaa0;
+  --jade-edge: #c49a5860;
+  --jade-aura: #31cba23d;
+  --jade-aura-soft: #208f7859;
+  --jade-aura-gold: #d9ad652e;
+  --jade-radius: 12px;
+}
+
+html:has(.jade-auth) { scrollbar-gutter: stable; }
+
+.jade-auth {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  justify-items: end;
+  align-content: center;
+  gap: clamp(10px, 2vh, 20px);
+  padding: clamp(14px, 3vh, 32px) clamp(20px, 10vw, 170px);
+  background: var(--jade-black);
+  color: var(--jade-cream);
+}
+
+.jade-auth-brand {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 440px);
+  animation: jade-logo-reveal 760ms cubic-bezier(.22, 1, .36, 1) both;
+}
+.jade-auth-brand .mirbozor-logo {
+  width: auto;
+  max-height: min(22svh, 211px);
+}
+.jade-auth--register .jade-auth-brand .mirbozor-logo {
+  max-height: min(17svh, 165px);
+}
+.jade-market-scene, .jade-market-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.jade-market-scene { position: fixed; z-index: -1; }
+.jade-market-window > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% 50%;
+  animation: jade-market-drift 18s ease-in-out infinite alternate;
+}
+.jade-market-window::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 76% 46%, #031811b3 0%, #03181166 35%, #041c171d 72%),
+    linear-gradient(180deg, #03160f79, transparent 33%, transparent 76%, #02171194),
+    linear-gradient(90deg, #041c1711, transparent 35%, transparent 75%, #03181162);
+}
+.jade-market-lantern {
+  position: absolute;
+  z-index: 1;
+  bottom: 14%;
+  width: 26%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #ffc36153, #dd8a2120 35%, transparent 69%);
+  animation: jade-market-lantern 3.4s ease-in-out infinite alternate;
+}
+.jade-market-lantern--left { left: 2%; }
+.jade-market-lantern--right { right: 3%; animation-delay: -1.8s; }
+.jade-market-crowd { position: absolute; inset: 0; z-index: 1; }
+.jade-market-walker {
+  --path-x: 6vw;
+  position: absolute;
+  bottom: 0;
+  width: clamp(48px, 7vw, 126px);
+  aspect-ratio: 1 / 2;
+  transform-origin: center bottom;
+  animation: jade-market-walk-in 15s linear infinite;
+}
+.jade-market-walker--left { left: 24%; --path-x: 7vw; animation-delay: -3.7s; }
+.jade-market-walker--center { left: 34%; --path-x: -2vw; animation-delay: -7.8s; }
+.jade-market-walker--right { left: 43%; --path-x: -9vw; animation-delay: -11.1s; }
+.jade-market-walker:nth-child(2) i { filter: hue-rotate(24deg) saturate(.66); }
+.jade-market-walker:nth-child(3) i { filter: hue-rotate(-17deg) brightness(.85); }
+.jade-market-walker::before {
+  content: '';
+  position: absolute;
+  inset: auto 20% 2%;
+  height: 9%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #010b0ad9, transparent 70%);
+}
+.jade-market-walker i {
+  position: absolute;
+  inset: 0;
+  background-image: var(--market-walk-sheet);
+  background-repeat: no-repeat;
+  background-size: 600% 100%;
+  animation: jade-market-stride 1.06s steps(1, end) infinite;
+}
+@keyframes jade-market-stride {
+  0% { background-position-x: 0%; }
+  16.666% { background-position-x: 20%; }
+  33.333% { background-position-x: 40%; }
+  50% { background-position-x: 60%; }
+  66.666% { background-position-x: 80%; }
+  83.333%, 100% { background-position-x: 100%; }
+}
+@keyframes jade-market-walk-in {
+  0% { transform: translate3d(0, 125%, 0) scale(1.18); }
+  20% { transform: translate3d(0, -3svh, 0) scale(.97); }
+  78% { transform: translate3d(var(--path-x), -26svh, 0) scale(.30); }
+  98% { transform: translate3d(var(--path-x), -31svh, 0) scale(.11); visibility: visible; }
+  99%, 100% { transform: translate3d(var(--path-x), -31svh, 0) scale(.10); visibility: hidden; }
+}
+.jade-market-sparks { position: absolute; inset: 0; z-index: 2; }
+.jade-market-sparks i {
+  position: absolute;
+  bottom: 17%;
+  left: 17%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--jade-gold-soft);
+  box-shadow: 0 0 8px var(--jade-gold);
+  animation: jade-market-spark 6s ease-out infinite;
+}
+.jade-market-sparks i:nth-child(2) { left: 32%; animation-delay: -4s; }
+.jade-market-sparks i:nth-child(3) { left: 65%; animation-delay: -2s; }
+.jade-market-sparks i:nth-child(4) { left: 79%; animation-delay: -5s; }
+@keyframes jade-market-drift {
+  from { transform: scale(1.035) translateX(-.7%); }
+  to { transform: scale(1.11) translateX(.7%); }
+}
+@keyframes jade-market-lantern {
+  from { opacity: .28; transform: scale(.9); }
+  to { opacity: .78; transform: scale(1.11); }
+}
+@keyframes jade-market-spark {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  24% { opacity: .7; }
+  100% { opacity: 0; transform: translate3d(10px, -60px, 0); }
+}
+@keyframes jade-logo-reveal {
+  from { opacity: 0; transform: scale(.96); filter: drop-shadow(0 0 0 transparent); }
+  68% { filter: drop-shadow(0 0 17px #e6c7934a) drop-shadow(0 0 11px var(--jade-aura)); }
+  to { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 10px var(--jade-aura)); }
+}
+.jade-panel {
+  border: 1px solid var(--jade-edge);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse 80% 38% at 50% 105%, #0b78572c, transparent),
+    linear-gradient(150deg, #10382ee3, #092820ec 65%, #103a2fe0);
+  box-shadow: 0 18px 42px #00100db0, 0 5px 44px #21d9a222, inset 0 -1px #35ce9a70;
+}
+
+.jade-auth-panel {
+  position: relative;
+  width: min(100%, 440px);
+  padding: clamp(22px, 4vw, 33px) clamp(20px, 3vw, 32px) 25px;
+  backdrop-filter: blur(5px);
+  animation: jade-in 285ms ease-out both;
+}
+
+.jade-corners { position: absolute; inset: 7px; pointer-events: none; }
+.jade-corners i {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  border-top: 1px solid var(--jade-gold);
+  border-left: 1px solid var(--jade-gold);
+  border-top-left-radius: 7px;
+  opacity: .72;
+}
+.jade-corners i::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  left: 4px;
+  top: 4px;
+  border: 1px solid var(--jade-gold-soft);
+  transform: rotate(45deg);
+}
+.jade-corners i:nth-child(2) { right: 0; transform: rotate(90deg); }
+.jade-corners i:nth-child(3) { bottom: 0; right: 0; transform: rotate(180deg); }
+.jade-corners i:nth-child(4) { bottom: 0; transform: rotate(270deg); }
+
+.jade-auth-form { display: grid; gap: 14px; animation: jade-in 220ms ease-out both; }
+.jade-auth-form h1 {
+  margin-bottom: 3px;
+  font: 700 clamp(1.6rem, 4.8vw, 2.15rem)/1.18 'Playfair Display', Georgia, serif;
+  text-align: center;
+  color: var(--jade-gold-soft);
+}
+
+.jade-field label, .jade-roles legend {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.jade-field-frame {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 46px;
+  padding-inline: 12px 7px;
+  color: var(--jade-gold-soft);
+  border: 1px solid #9ab5a763;
+  border-radius: 9px;
+  background: #061f19d6;
+  transition: border-color 170ms, box-shadow 170ms;
+}
+
+.jade-field-frame:focus-within { border-color: var(--jade-light); box-shadow: 0 0 0 2px #21d9a22d; }
+.jade-field-frame:has(input:is([aria-invalid='true'], :user-invalid)) { border-color: var(--jade-warning); }
+.jade-field-frame > svg { flex-shrink: 0; opacity: .8; }
+.jade-field input { width: 100%; min-width: 0; padding-block: 11px; font-size: 16px; color: var(--jade-cream); background: transparent; border: 0; outline: 0; }
+.jade-field input::placeholder { color: var(--jade-muted); opacity: .86; }
+.jade-field input:-webkit-autofill { -webkit-text-fill-color: var(--jade-cream); box-shadow: inset 0 0 0 30px var(--jade-dark); }
+.jade-utility { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: 5px; color: var(--jade-muted); }
+.jade-utility:hover { color: var(--jade-cream); background: #288a6740; }
+
+.jade-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 46px;
+  padding: 9px 13px;
+  color: var(--jade-cream);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+  transition: transform 90ms, border-color 175ms, box-shadow 175ms, background-color 175ms;
+}
+
+.jade-button--primary {
+  background: linear-gradient(180deg, #136951, #0c5540 62%, #0a4634);
+  border: 1px solid var(--jade-gold);
+  box-shadow: inset 0 1px #d2ffe13b, inset 0 -3px 11px #22d8a13b, 0 3px 14px #0b9d6930;
+}
+
+.jade-button--primary::before, .jade-button--primary::after {
+  position: absolute;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  content: '';
+  border: 1px solid var(--jade-gold-soft);
+  transform: rotate(45deg);
+  opacity: .68;
+}
+.jade-button--primary::before { left: 17px; }
+.jade-button--primary::after { right: 17px; }
+
+.jade-button--secondary { border: 1px solid #c8a56d60; background: #071f1a9c; }
+.jade-button:not(:disabled):hover, .jade-button[aria-pressed='true'] { border-color: var(--jade-gold-soft); box-shadow: inset 0 0 16px #21d9a231; background-color: #12846640; }
+.jade-button--primary:not(:disabled):hover { box-shadow: inset 0 1px #d2ffe166, inset 0 -4px 16px #22d8a150, 0 3px 10px #00110c82; }
+.jade-button:not(:disabled):active { transform: scale(.98); }
+.jade-button > svg { transition: transform 175ms; }
+.jade-button:not(:disabled):hover > svg { transform: translateX(3px); }
+.jade-button:disabled { opacity: .55; }
+
+.jade-auth-options { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; font-size: 11px; }
+.jade-checkbox { display: inline-flex; align-items: center; gap: 6px; color: var(--jade-muted); }
+.jade-checkbox input { width: 15px; height: 15px; accent-color: var(--jade-green); }
+.jade-text-button, .jade-auth-switch a { color: var(--jade-gold-soft); text-underline-offset: 3px; }
+.jade-text-button:hover, .jade-auth-switch a:hover { text-decoration: underline; }
+.jade-auth-note, .jade-auth-error { border-radius: 7px; padding: 8px 10px; font-size: 12px; }
+.jade-auth-note { color: var(--jade-muted); background: #041d1770; }
+.jade-auth-error { color: var(--jade-warning); border: 1px solid #f1aaa059; background: #431e2088; }
+.jade-roles > div { display: flex; gap: 8px; }
+.jade-roles .jade-button { min-height: 40px; }
+
+.jade-auth-divider { display: flex; align-items: center; gap: 12px; margin-block: 13px; color: var(--jade-muted); font-size: 11px; }
+.jade-auth-divider::before, .jade-auth-divider::after { content: ''; flex: 1; height: 1px; background: #d9af684b; }
+.jade-auth-switch { margin-top: 15px; font-size: 12px; text-align: center; color: var(--jade-muted); }
+.jade-auth-switch a { font-weight: 800; }
+.jade-boot { display: grid; place-items: center; min-height: 100svh; color: var(--jade-gold-soft); background: var(--jade-black); }
+
+@keyframes jade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.jade-auth--register .jade-auth-panel { padding-top: 25px; padding-bottom: 20px; }
+.jade-auth--register .jade-auth-form { gap: 10px; }
+.jade-auth--register .jade-auth-divider { margin-block: 10px; }
+
+@media (max-width: 650px) {
+  .jade-auth { justify-items: center; align-content: start; padding: 22px 16px; }
+  .jade-auth-brand .mirbozor-logo { max-height: min(21svh, 160px); }
+  .jade-auth--register .jade-auth-brand .mirbozor-logo { max-height: min(15svh, 120px); }
+  .jade-market-window > img { object-position: 36% center; }
+  .jade-auth-panel { backdrop-filter: blur(2px); padding-inline: 21px; }
+}
+
+@media (min-width: 651px) and (max-height: 790px) {
+  .jade-auth { gap: 10px; padding-block: 12px; }
+  .jade-auth-brand .mirbozor-logo { max-height: 19svh; }
+  .jade-auth--register .jade-auth-brand .mirbozor-logo { max-height: 13svh; }
+  .jade-auth-panel { padding-block: 19px; }
+  .jade-auth--register .jade-auth-panel { padding-block: 14px; }
+  .jade-auth--register .jade-auth-form { gap: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jade-auth-brand, .jade-auth-panel, .jade-auth-form, .jade-market-window > img,
+  .jade-market-lantern, .jade-market-sparks i, .jade-market-walker, .jade-market-walker i { animation: none; }
+  .jade-market-walker { transform: translate3d(calc(var(--path-x) / 2), -16svh, 0) scale(.64); }
+  .jade-button, .jade-button > svg, .jade-field-frame { transition: none; }
+  .jade-button:not(:disabled):active, .jade-button:not(:disabled):hover > svg { transform: none; }
+}

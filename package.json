@@ -1,0 +1,22 @@
+{
+  "name": "mirbozor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MIRBOZOR — 3D virtual bozor va marketplace platformasi",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @mirbozor/web",
+    "dev:api": "npm run dev -w @mirbozor/api",
+    "build": "npm run build -w @mirbozor/web",
+    "typecheck": "npm run typecheck -w @mirbozor/web",
+    "preview": "npm run preview -w @mirbozor/web",
+    "seed": "npm run seed -w @mirbozor/api"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

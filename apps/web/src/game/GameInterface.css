@@ -1,0 +1,62 @@
+.game-interface { color: var(--signature-text); background: var(--signature-bg); }
+
+.game-interface :is(.game-surface, .game-hud .glass-strong, .game-key) {
+  color: var(--signature-text);
+  border: 1px solid var(--signature-edge);
+  border-radius: var(--signature-radius);
+  background: var(--signature-control);
+  box-shadow: var(--theme-shadow);
+  backdrop-filter: none;
+}
+
+.game-interface .game-hud > * svg { color: var(--signature-accent); }
+.game-interface .game-hud [aria-pressed='true'] svg { color: var(--signature-bg); }
+.game-interface :is(.game-surface, .game-hud) :is(.text-slate-400, .text-slate-500, .text-slate-600) { color: var(--signature-muted); }
+.game-interface .game-title { color: var(--signature-text); }
+.game-interface .game-badge { color: var(--signature-bg); background: var(--signature-selected); }
+.game-interface .game-badge--unread { color: #fff; background: var(--theme-red); }
+.game-interface .game-xp-fill, .game-interface .game-interact-key { color: var(--signature-bg); background: var(--signature-accent); }
+.game-interface .game-key { box-shadow: none; }
+.game-interface .game-key kbd { color: var(--signature-selected); font: inherit; font-weight: 750; }
+.game-interface .game-shade { background: #131817b8; }
+.game-interface .game-pause-panel { width: min(100%, 28rem); max-height: 100%; overflow-y: auto; }
+.game-interface .game-heading { border-bottom: 1px solid var(--signature-edge); padding-bottom: 12px; }
+.game-interface .game-shop-panel :is(header, footer) { border-color: var(--signature-edge); }
+.game-interface .game-shop-panel { border-radius: 0; }
+.game-interface .game-tile { border: 1px solid var(--signature-edge); border-radius: var(--signature-radius); background: var(--signature-bg); }
+.game-interface .game-pause-panel, .game-interface .game-shop-panel, .game-interface .game-inspection-panel {
+  animation: signature-enter 225ms ease-out both;
+}
+.game-interface .game-inspection-panel select { accent-color: var(--signature-accent); }
+.game-interface .game-inspection-panel .signature-row { padding-inline: 8px; }
+
+.signature-world::after {
+  content: '';
+  position: absolute;
+  z-index: 60;
+  inset: 0;
+  background: var(--signature-bg);
+  pointer-events: none;
+  animation: signature-reveal 275ms ease-out both;
+}
+
+@keyframes signature-reveal {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (max-width: 640px) {
+  .game-interface .game-key-strip { bottom: 3.15rem; right: .75rem; }
+  .game-interface .game-hud-top { gap: .4rem; flex-wrap: wrap; }
+  .game-interface .game-hud-top > div { gap: .3rem; }
+}
+
+@media (max-width: 400px) {
+  .game-interface .game-hud-top .game-control:not(.game-hud-icon) { gap: .25rem; padding-inline: .4rem; }
+  .game-interface .game-hud-top .game-hud-icon { width: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-interface .game-pause-panel, .game-interface .game-shop-panel, .game-interface .game-inspection-panel { animation: none; }
+  .signature-world::after { display: none; }
+}

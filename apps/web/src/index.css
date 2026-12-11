@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --signature-bg: #131817;
+    --signature-panel: #202624;
+    --signature-hover: #40483E;
+    --signature-selected: #DED0B5;
+    --signature-accent: #BC9458;
+    --signature-text: #E6E3DC;
+    --signature-muted: #A8AA9F;
+    --signature-edge: #e6e3dc24;
+    --signature-control: #202624e8;
+    --signature-radius: 2px;
+
+    --theme-ink: 19 24 23;
+    --theme-deep: 24 29 28;
+    --theme-panel: 32 38 36;
+    --theme-panel-light: 39 45 42;
+    --theme-raised: 64 72 62;
+    --theme-teal-dark: 79 104 87;
+    --theme-teal: 129 156 135;
+    --theme-teal-light: 156 182 162;
+    --theme-mint: 194 209 195;
+    --theme-gold-dark: 155 115 61;
+    --theme-gold: 188 148 88;
+    --theme-gold-light: 211 179 124;
+    --theme-gold-pale: 222 208 181;
+    --theme-cream: 230 227 220;
+    --theme-muted: var(--signature-muted);
+    --theme-red: #a64642;
+    --theme-edge: var(--signature-edge);
+    --theme-edge-soft: #e6e3dc18;
+    --theme-glass-blur: 0px;
+    --theme-radius: 2px;
+    --theme-control-radius: 2px;
+    --theme-shadow: 0 5px 15px #0003;
+    --theme-glow: none;
+    --gold: var(--theme-gold);
+    --teal: var(--theme-teal-dark);
+  }
+
+  html, body, #root { height: 100%; }
+  body { @apply font-sans antialiased; background: var(--signature-bg); color: var(--signature-text); overflow-x: hidden; }
+  ::selection { color: var(--signature-bg); background: var(--signature-selected); }
+  ::-webkit-scrollbar { width: 9px; height: 9px; }
+  ::-webkit-scrollbar-track { background: var(--signature-bg); }
+  ::-webkit-scrollbar-thumb { background: var(--signature-hover); border: 2px solid var(--signature-bg); }
+  :focus-visible { outline: 2px solid var(--signature-accent); outline-offset: 2px; }
+  input:is([type='range'], [type='checkbox']) { accent-color: var(--signature-accent); }
+}
+
+@layer components {
+  .glass, .glass-strong { border: 1px solid var(--signature-edge); border-radius: var(--signature-radius); background: var(--signature-panel); }
+  .glass-strong { box-shadow: var(--theme-shadow); }
+  .gold-rule { height: 1px; width: 100%; background: var(--signature-edge); }
+  .btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control { @apply inline-flex items-center gap-2 text-sm font-semibold; }
+  .field { @apply w-full px-3 py-3 text-sm; border: 1px solid var(--signature-edge); border-radius: var(--signature-radius); background: var(--signature-bg); }
+  .field:focus { border-color: var(--signature-accent); }
+  .label { @apply mb-2 block text-xs font-semibold; color: var(--signature-muted); }
+  .chip { @apply inline-flex items-center gap-1.5 px-3 py-1 text-xs font-medium; border-radius: 2px; color: var(--signature-text); border: 1px solid var(--signature-edge); background: var(--signature-bg); }
+}
+
+:where(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  gap: 9px;
+  padding-inline: 13px;
+}
+
+:is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary) {
+  position: relative;
+  isolation: isolate;
+  text-align: left;
+  border: 1px solid var(--signature-edge);
+  border-inline-start: 3px solid transparent;
+  border-radius: var(--signature-radius);
+  color: var(--signature-text);
+  background: var(--signature-control);
+  transition: background-color 165ms, border-color 165ms, color 165ms, transform 95ms ease-out;
+}
+
+:is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary)
+  :where(svg:first-child) { flex-shrink: 0; }
+
+:is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary) > svg:first-child {
+  transition: transform 165ms ease-out;
+}
+
+:is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary)
+  :where(.signature-chevron) { opacity: .65; }
+
+:is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary)
+  :where(.signature-label) { flex: 1; }
+
+:is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary):where(:not(:disabled,[aria-disabled='true'])):hover {
+  border-inline-start-color: var(--signature-accent);
+  background-color: var(--signature-hover);
+}
+
+:is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary):where(:not(:disabled,[aria-disabled='true'])):hover > svg:first-child {
+  transform: translateX(3px);
+}
+
+:is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary):where(:not(:disabled,[aria-disabled='true'])):active {
+  transform: scale(.98);
+}
+
+:is(.btn-primary, .btn-gold, .signature-control, .theme-shell button, .game-control, .game-primary)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--signature-selected);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease-out;
+  content: '';
+  pointer-events: none;
+}
+
+:is(.btn-primary, .btn-gold, .signature-control, .theme-shell button, .game-control, .game-primary):where(
+  [data-selected='true'], [aria-pressed='true'], [aria-current='page'], .btn-primary, .btn-gold, .game-primary
+) {
+  border-inline-start-color: var(--signature-accent);
+  color: var(--signature-bg);
+}
+
+:is(.btn-primary, .btn-gold, .signature-control, .theme-shell button, .game-control, .game-primary):where(
+  [data-selected='true'], [aria-pressed='true'], [aria-current='page'], .btn-primary, .btn-gold, .game-primary
+)::before { transform: scaleX(1); }
+
+:is([data-selected='true'], [aria-pressed='true'], [aria-current='page'], .btn-primary, .btn-gold, .game-primary)
+  :where(.signature-label, svg, span:not(.absolute)) { color: inherit; }
+
+:is(button, a)[aria-disabled='true'], button:disabled { opacity: .5; cursor: not-allowed; }
+.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control { padding-inline: 13px; }
+.signature-row { display: flex; justify-content: flex-start; gap: 11px; }
+.signature-row > .signature-leading { color: var(--signature-accent); }
+.signature-row:is([data-selected='true'],[aria-current='page']) > .signature-leading { color: var(--signature-bg); }
+.signature-row .signature-chevron { margin-left: auto; }
+
+.theme-shell { background: var(--signature-bg); }
+.theme-shell > header { border-color: var(--signature-edge); background: var(--signature-bg); }
+.theme-shell > header nav .signature-control { min-height: 42px; padding-inline: 9px; font-size: 12px; }
+.theme-shell > header nav .signature-chevron { display: none; }
+.theme-shell > footer, .theme-page-heading { border-color: var(--signature-edge); }
+.theme-shell > main { animation: signature-enter 275ms ease-out both; }
+.theme-page-heading { border-bottom: 1px solid var(--signature-edge); padding-bottom: 18px; }
+
+@keyframes signature-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.signature-loading { color: var(--signature-muted); background: var(--signature-bg); }
+.signature-loader {
+  width: 52px;
+  height: 3px;
+  margin-inline: auto;
+  background: var(--signature-accent);
+  transform-origin: center;
+  animation: signature-loading 600ms ease-in-out infinite alternate;
+}
+
+@keyframes signature-loading {
+  from { transform: scaleX(.3); opacity: .45; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up, .animate-fade-in, .animate-pulse-soft, .theme-shell > main, .signature-loader { animation: none; }
+  :is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary),
+  :is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary)::before,
+  :is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary) > svg:first-child {
+    transition: none;
+  }
+  :is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary):active,
+  :is(.btn, .btn-primary, .btn-gold, .btn-ghost, .signature-control, .theme-shell button, .game-control, .game-primary):hover > svg:first-child {
+    transform: none;
+  }
+}

@@ -1,0 +1,15 @@
+.mirbozor-logo { display: block; max-width: 100%; height: auto; object-fit: contain; }
+.mirbozor-logo-link { display: block; width: clamp(115px, 13vw, 185px); flex: none; }
+.mirbozor-logo--icon { width: 42px; }
+.mirbozor-logo--splash { width: min(380px, 75vw); }
+.mirbozor-loading {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 100svh;
+  gap: 16px;
+  padding: 20px;
+  background: radial-gradient(ellipse at center, var(--jade-dark) 0%, var(--jade-black) 64%);
+  color: var(--jade-muted);
+}
+.mirbozor-loading p { font-size: 12px; }
